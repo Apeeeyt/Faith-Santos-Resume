@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lato', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f5f2;
+            color: #5c4b37;
+            line-height: 1.6;
+            padding: 30px;
+        }
+        
+        .resume-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #e8d9c5 0%, #d6c3ab 100%);
+            color: #5c4b37;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+        }
+        
+        .profile-container {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            flex-shrink: 0;
+        }
+        
+        .profile-picture {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #f8f5f2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-frame {
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: -12px;
+            bottom: -12px;
+            border: 6px solid #d6c3ab;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            pointer-events: none;
+        }
+        
+        .header-content {
+            flex: 1;
+        }
+        
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #4a3c2a;
+        }
+        
+        .header .title {
+            font-size: 1.3rem;
+            color: #8b7860;
+            margin-bottom: 25px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            color: #5c4b37;
+        }
+        
+        .contact-item i {
+            color: #a9927c;
+            font-size: 1.1rem;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 7fr 5fr;
+            gap: 0;
+        }
+        
+        .left-column {
+            padding: 40px;
+            background: #fff;
+            border-right: 1px solid #f0e9e0;
+        }
+        
+        .right-column {
+            padding: 40px;
+            background: #fcfaf7;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #8b7860;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8d9c5;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: #c2a27d;
+        }
+        
+        .experience-item, .education-item {
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .experience-item::before, .education-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            border: 2px solid #d6c3ab;
+            border-radius: 50%;
+        }
+        
+        .job-title {
+            font-weight: 700;
+            color: #4a3c2a;
+            font-size: 1.15rem;
+            margin-bottom: 5px;
+        }
+        
+        .company, .school {
+            font-weight: 600;
+            color: #8b7860;
+            margin: 3px 0;
+            font-size: 1.05rem;
+        }
+        
+        .date {
+            color: #a9927c;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+        
+        .description {
+            color: #5c4b37;
+            margin-top: 8px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .skill {
+            background: #f0e9e0;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            color: #5c4b37;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .skill:hover {
+            background: #e8d9c5;
+            transform: translateY(-2px);
+        }
+        
+        .about-content {
+            color: #5c4b37;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #5c4b37;
+            padding: 8px 0;
+        }
+        
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: #e8d9c5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b7860;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-detail:hover .icon {
+            background: #d6c3ab;
+            transform: scale(1.1);
+        }
+        
+        .divider {
+            height: 1px;
+            background: #f0e9e0;
+            margin: 10px 0 25px;
+        }
+        
+        @media (max-width: 900px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+            
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .left-column {
+                border-right: none;
+                border-bottom: 1px solid #f0e9e0;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .left-column, .right-column {
+                padding: 25px 20px;
+            }
+            
+            .profile-container {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <div class="header">
+            <div class="profile-container">
+                <img src="Faith Santos Formal Picture.jfif" alt="Faith Rycel Santos" class="profile-picture">
+                <div class="profile-frame"></div>
+            </div>
+            <div class="header-content">
+                <h1>Faith Rycel B. Santos</h1>
+                <div class="title">Graphic Design</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+63 961 431 2389</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>faithsnts23@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Bagong Barrio Caloocan City</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="left-column">
+                <div class="section">
+                    <h2 class="section-title">Professional Summary</h2>
+                    <p class="about-content">
+                        I am a passionate IT student with a strong focus on graphic design, digital creativity, and visual storytelling. Skilled in creating compelling designs for web, social media, and branding, I combine technical knowledge with artistic vision to deliver impactful visuals. With experience in layout design, digital illustrations, and content creation, I bring a unique balance of creativity and precision to every project. I am a quick learner who thrives in creative challenges and enjoys transforming ideas into visually engaging solutions.
+                    </p>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="section">
+                    <h2 class="section-title">Work Experience</h2>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Graphic Design Intern</div>
+                        <div class="company">TechSolutions Inc.</div>
+                        <div class="date">May 2023 - Present</div>
+                        <div class="description">
+                            Created engaging digital assets including web banners, social media graphics, and marketing materials. 
+                            Collaborated with the design team to develop brand-consistent layouts and visuals. 
+                            Assisted in UI/UX design tasks by producing mockups and prototypes to enhance user experience.
+                        </div>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Freelance Graphic Designer</div>
+                        <div class="company">Self-Employed</div>
+                        <div class="date">August 2022 - May 2023</div>
+                        <div class="description">
+                            Designed logos, branding materials, and social media content for small businesses. 
+                            Developed creative layouts and visual concepts tailored to client needs. 
+                            Managed client communication, revisions, and final project deliverables to ensure high-quality results.
+                        </div>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Design & IT Support Assistant</div>
+                        <div class="company">Metro Services</div>
+                        <div class="date">April 2021 - August 2022</div>
+                        <div class="description">
+                            Assisted the marketing team by creating internal design materials such as posters, presentations, and visual assets. 
+                            Supported staff with technical troubleshooting while ensuring smooth operation of design and productivity tools. 
+                            Gained experience balancing creative tasks with technical problem-solving in a fast-paced environment.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="section">
+                    <h2 class="section-title">Projects</h2>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">E-Commerce Platform (UI/UX & Branding)</div>
+                        <div class="date">December 2023</div>
+                        <div class="description">
+                            Designed the user interface and visual branding for a full-stack e-commerce platform. 
+                            Focused on creating a modern, responsive layout with intuitive navigation, product displays, and checkout flow. 
+                            Produced mockups and style guides to ensure a cohesive user experience across all pages.
+                        </div>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Task Management App (UI/UX Design)</div>
+                        <div class="date">August 2022</div>
+                        <div class="description">
+                            Developed the visual design and user experience for a collaborative task management application. 
+                            Designed a drag-and-drop interface with clear visual hierarchy for tasks, progress tracking, and user permissions. 
+                            Emphasized usability and accessibility through clean layouts and consistent iconography.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-column">
+                <div class="section">
+                    <h2 class="section-title">Education</h2>
+                    
+                    <div class="education-item">
+                        <div class="job-title">BS in Information Technology</div>
+                        <div class="school">Global Reciprocal Colleges</div>
+                        <div class="date">2024 - Present</div>
+                    </div>
+                    
+                    <div class="education-item">
+                        <div class="job-title">Information, Communication, and Technology</div>
+                        <div class="school">Bagong Barrio Senior High School</div>
+                        <div class="date">2022 - 2024</div>
+                    </div>
+                    
+                    <div class="education-item">
+                        <div class="job-title">Junior High School (ALS Graduate)</div>
+                        <div class="school">Bonifacio Memorial Elementary School</div>
+                        <div class="date">2020 - 2022</div>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="section">
+                    <h2 class="section-title">Skills</h2>
+                    <div class="skills-list">
+                        <div class="skill">UI/UX Design (Adobe XD)</div>
+                        <div class="skill">Layout Design</div>
+                        <div class="skill">Digital Illustration</div>
+                        <div class="skill">Branding</div>
+                        <div class="skill">Logo Design</div>
+                        <div class="skill">Video Editing</div>
+                        <div class="skill">Animation</div>
+                        <div class="skill">Adobe Suites</div>
+                        <div class="skill">Prototyping</div>
+                        <div class="skill">Mockups</div>
+                        <div class="skill">3D Modeling</div>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="section">
+                    <h2 class="section-title">Certifications</h2>
+                    
+                    <div class="education-item">
+                        <div class="job-title">NCIII </div>
+                        <div class="school">Visual Graphic Design</div>
+                        <div class="date">2024</div>
+                    </div>
+                    
+                    <div class="education-item">
+                        <div class="job-title">Canva</div>
+                        <div class="school">Canva Design School</div>
+                        <div class="date">2023</div>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div class="section">
+                    <h2 class="section-title">Contact</h2>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <div class="icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <span>+63 961 431 2389</span>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <div class="icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <span>faithsnts23@gmail.com</span>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <div class="icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <span>4C brgy. street Bagong Barrio, Caloocan City</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
